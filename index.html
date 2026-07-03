@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Cafe | Premium Handcrafted Coffee</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Tailwind Custom Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            coffee: {
+              50: '#fdfbf7',
+              100: '#f8f3e8',
+              200: '#efe3cf',
+              300: '#dec8a6',
+              400: '#caa67b',
+              500: '#b88655',
+              600: '#a16d41',
+              700: '#865433',
+              800: '#6d422a',
+              900: '#4e2d1d',
+              950: '#2e190f',
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-coffee-50 text-coffee-950 font-sans antialiased overflow-x-hidden">
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="fixed w-full top-0 z-50 bg-coffee-950/90 backdrop-blur-md border-b border-coffee-900/30 transition-all duration-300" id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2 text-white group">
+          <span class="p-2 bg-coffee-800 rounded-lg group-hover:bg-coffee-600 transition-colors">
+            <i data-lucide="coffee" class="w-6 h-6 text-coffee-200"></i>
+          </span>
+          <span class="font-serif text-2xl font-semibold tracking-wide text-coffee-100">AURA <span class="text-coffee-400 font-sans font-light text-sm tracking-widest block -mt-1">COFFEE</span></span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-8">
+          <a href="#home" class="text-coffee-200 hover:text-white font-medium transition-colors text-sm tracking-wide uppercase">Home</a>
+          <a href="#about" class="text-coffee-200 hover:text-white font-medium transition-colors text-sm tracking-wide uppercase">Our Story</a>
+          <a href="#menu" class="text-coffee-200 hover:text-white font-medium transition-colors text-sm tracking-wide uppercase">Menu</a>
+          <a href="#reviews" class="text-coffee-200 hover:text-white font-medium transition-colors text-sm tracking-wide uppercase">Reviews</a>
+          <a href="#contact" class="text-coffee-200 hover:text-white font-medium transition-colors text-sm tracking-wide uppercase">Contact</a>
+        </nav>
+
+        <!-- CTA Button & Menu Toggle -->
+        <div class="flex items-center space-x-4">
+          <a href="#menu" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 border border-transparent text-sm font-semibold rounded-full text-coffee-950 bg-coffee-300 hover:bg-coffee-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-coffee-500 transition-all duration-200 shadow-md hover:shadow-lg">
+            Order Now
+          </a>
+          <!-- Mobile menu button -->
+          <button type="button" id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-coffee-200 hover:text-white focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+            <i data-lucide="menu" class="w-6 h-6 block" id="menu-icon-open"></i>
+            <i data-lucide="x" class="w-6 h-6 hidden" id="menu-icon-close"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="hidden md:hidden bg-coffee-950 border-t border-coffee-900" id="mobile-menu">
+      <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+        <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-coffee-200 hover:bg-coffee-900 hover:text-white">Home</a>
+        <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-coffee-200 hover:bg-coffee-900 hover:text-white">Our Story</a>
+        <a href="#menu" class="block px-3 py-2 rounded-md text-base font-medium text-coffee-200 hover:bg-coffee-900 hover:text-white">Menu</a>
+        <a href="#reviews" class="block px-3 py-2 rounded-md text-base font-medium text-coffee-200 hover:bg-coffee-900 hover:text-white">Reviews</a>
+        <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-coffee-200 hover:bg-coffee-900 hover:text-white">Contact</a>
+        <div class="pt-4 pb-2 border-t border-coffee-900 px-3">
+          <a href="#menu" class="w-full flex items-center justify-center px-4 py-2 border border-transparent text-base font-medium rounded-full text-coffee-950 bg-coffee-300 hover:bg-coffee-200">
+            Order Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative pt-20 min-h-screen flex items-center justify-center overflow-hidden bg-coffee-950">
+    <!-- Background Video / Image overlay -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1920&auto=format&fit=crop" alt="Brewing Fresh Coffee" class="w-full h-full object-cover object-center opacity-30 scale-105 filter blur-[1px]">
+      <div class="absolute inset-0 bg-gradient-to-t from-coffee-950 via-coffee-950/80 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
+      <!-- Tagline -->
+      <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest text-coffee-300 bg-coffee-900/50 border border-coffee-800 backdrop-blur-sm mb-6 uppercase">
+        <i data-lucide="sparkles" class="w-3 h-3"></i> Crafted with Passion, Served with Love
+      </span>
+      
+      <!-- Heading -->
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-bold tracking-tight max-w-5xl mx-auto leading-[1.1] mb-8">
+        Experience the <span class="text-coffee-300 font-serif italic">Artistry</span> of Coffee
+      </h1>
+
+      <!-- Subheading -->
+      <p class="max-w-2xl mx-auto text-coffee-200 text-lg sm:text-xl font-light mb-10 leading-relaxed">
+        Welcome to Aura. We bring you ethically sourced single-origin beans, roasted micro-batch daily to elevate your morning ritual.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-full text-coffee-950 bg-coffee-300 hover:bg-coffee-200 hover:scale-105 active:scale-95 transition-all duration-200 shadow-xl">
+          Explore Our Menu
+          <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+        </a>
+        <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-full text-white bg-white/10 hover:bg-white/20 hover:scale-105 active:scale-95 transition-all duration-200 border border-white/20 backdrop-blur-sm">
+          Our Heritage
+        </a>
+      </div>
+
+      <!-- Quick Info Badges -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-20 pt-10 border-t border-coffee-900/40">
+        <div class="flex flex-col items-center">
+          <span class="text-coffee-300 font-serif text-3xl font-bold mb-1">100%</span>
+          <span class="text-coffee-400 text-xs tracking-wider uppercase">Organic Beans</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="text-coffee-300 font-serif text-3xl font-bold mb-1">24+</span>
+          <span class="text-coffee-400 text-xs tracking-wider uppercase">Unique Brews</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="text-coffee-300 font-serif text-3xl font-bold mb-1">15+</span>
+          <span class="text-coffee-400 text-xs tracking-wider uppercase">Local Farms</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="text-coffee-300 font-serif text-3xl font-bold mb-1">4.9★</span>
+          <span class="text-coffee-400 text-xs tracking-wider uppercase">5000+ Reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave bottom separator -->
+    <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none">
+      <svg class="relative block w-full h-[60px] text-coffee-50" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,90.35,26.78,165.7,46,252.11,62.2,321.39,56.44Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FEATURES / BENEFITS -->
+  <section class="py-24 bg-coffee-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-coffee-600 font-semibold tracking-widest text-xs uppercase">The Aura Standard</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-coffee-950 font-bold mt-2 mb-4">Why People Love Us</h2>
+        <p class="text-coffee-700 font-light">We focus on the small details that elevate your standard coffee break into a memorable sensorial experience.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-coffee-200/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <span class="w-12 h-12 rounded-2xl bg-coffee-100 flex items-center justify-center text-coffee-700 mb-6">
+            <i data-lucide="bean" class="w-6 h-6"></i>
+          </span>
+          <h3 class="font-serif text-xl font-bold text-coffee-950 mb-3">Ethically Sourced Beans</h3>
+          <p class="text-coffee-700 text-sm leading-relaxed font-light">
+            We partner directly with family farms in Colombia, Ethiopia, and Sumatra to bring you clean, premium, sustainably farmed micro-lots.
+          </p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-coffee-200/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <span class="w-12 h-12 rounded-2xl bg-coffee-100 flex items-center justify-center text-coffee-700 mb-6">
+            <i data-lucide="flame" class="w-6 h-6"></i>
+          </span>
+          <h3 class="font-serif text-xl font-bold text-coffee-950 mb-3">Artisanal Micro-Roasting</h3>
+          <p class="text-coffee-700 text-sm leading-relaxed font-light">
+            Every batch is custom roasted in our state-of-the-art facility to unlock the absolute maximum profile potential of each origin.
+          </p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-coffee-200/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <span class="w-12 h-12 rounded-2xl bg-coffee-100 flex items-center justify-center text-coffee-700 mb-6">
+            <i data-lucide="heart" class="w-6 h-6"></i>
+          </span>
+          <h3 class="font-serif text-xl font-bold text-coffee-950 mb-3">Welcoming Atmosphere</h3>
+          <p class="text-coffee-700 text-sm leading-relaxed font-light">
+            Warm lighting, curated acoustics, and welcoming baristas make Aura the perfect sanctuary for cozy mornings and inspired remote work.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-24 bg-coffee-100/60 overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <!-- Images side -->
+        <div class="lg:col-span-6 relative">
+          <div class="grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=600&auto=format&fit=crop" alt="Pouring Espresso" class="w-full h-80 object-cover rounded-3xl shadow-lg hover:scale-105 transition duration-500">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=600&auto=format&fit=crop" alt="Aura Cafe Interior" class="w-full h-80 object-cover rounded-3xl shadow-lg mt-8 hover:scale-105 transition duration-500">
+          </div>
+          <!-- Decorative abstract circle -->
+          <div class="absolute -z-10 -bottom-10 -left-10 w-48 h-48 rounded-full bg-coffee-300/30 blur-2xl"></div>
+        </div>
+
+        <!-- Narrative side -->
+        <div class="lg:col-span-6 flex flex-col justify-center">
+          <span class="text-coffee-600 font-semibold tracking-widest text-xs uppercase mb-3">Our Story</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-coffee-950 font-bold mb-6 leading-tight">
+            Where Quality Meets Connection
+          </h2>
+          <p class="text-coffee-700 text-base leading-relaxed mb-6 font-light">
+            Founded in 2018 by coffee enthusiasts Sophia and Luke, Aura started with a simple belief: a cup of coffee shouldn't just be routine; it should be a daily escape. 
+          </p>
+          <p class="text-coffee-700 text-base leading-relaxed mb-8 font-light">
+            Every bean we select goes through strict sensory evaluations, and we stand by fair trading standards that honor the diligent farmers behind each harvest. Step inside, let the aromatic brew captivate you, and join our warmth-loving community.
+          </p>
+          
+          <!-- Checklist elements -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="flex items-center space-x-3 text-coffee-800">
+              <span class="p-1.5 bg-coffee-200 rounded-lg text-coffee-700">
+                <i data-lucide="check" class="w-4 h-4"></i>
+              </span>
+              <span class="text-sm font-medium">Sustainably harvested</span>
+            </div>
+            <div class="flex items-center space-x-3 text-coffee-800">
+              <span class="p-1.5 bg-coffee-200 rounded-lg text-coffee-700">
+                <i data-lucide="check" class="w-4 h-4"></i>
+              </span>
+              <span class="text-sm font-medium">Local milk & vegan options</span>
+            </div>
+            <div class="flex items-center space-x-3 text-coffee-800">
+              <span class="p-1.5 bg-coffee-200 rounded-lg text-coffee-700">
+                <i data-lucide="check" class="w-4 h-4"></i>
+              </span>
+              <span class="text-sm font-medium">House-made syrups</span>
+            </div>
+            <div class="flex items-center space-x-3 text-coffee-800">
+              <span class="p-1.5 bg-coffee-200 rounded-lg text-coffee-700">
+                <i data-lucide="check" class="w-4 h-4"></i>
+              </span>
+              <span class="text-sm font-medium">Expert Certified Baristas</span>
+            </div>
+          </div>
+
+          <!-- Owner Signature Block -->
+          <div class="flex items-center space-x-4 border-t border-coffee-200 pt-6">
+            <div class="w-12 h-12 rounded-full overflow-hidden bg-coffee-300">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop" alt="Founder" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-serif text-base font-bold text-coffee-950">Sophia Avery</p>
+              <p class="text-xs text-coffee-500">Founder & Head Roaster</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MENU SECTION -->
+  <section id="menu" class="py-24 bg-coffee-50 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-coffee-600 font-semibold tracking-widest text-xs uppercase">Handcrafted Menu</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-coffee-950 font-bold mt-2 mb-4">Explore Our Signature Brews</h2>
+        <p class="text-coffee-700 font-light">Click on any drink or pastry to customize ingredients and preview live checkout details.</p>
+      </div>
+
+      <!-- Interactive Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-2 mb-12" id="menu-filters">
+        <button data-filter="all" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium bg-coffee-950 text-white shadow-md transition-all duration-250 hover:bg-coffee-900">All Items</button>
+        <button data-filter="hot" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium bg-white text-coffee-700 border border-coffee-200 shadow-sm transition-all duration-250 hover:bg-coffee-100">Hot Coffee</button>
+        <button data-filter="cold" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium bg-white text-coffee-700 border border-coffee-200 shadow-sm transition-all duration-250 hover:bg-coffee-100">Cold Brew & Iced</button>
+        <button data-filter="bakery" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium bg-white text-coffee-700 border border-coffee-200 shadow-sm transition-all duration-250 hover:bg-coffee-100">Fresh Bakery</button>
+        <button data-filter="signature" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium bg-white text-coffee-700 border border-coffee-200 shadow-sm transition-all duration-250 hover:bg-coffee-100">Signatures</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid">
+        <!-- Card Item 1 (Hot/Signature) -->
+        <div class="menu-item group bg-white rounded-3xl border border-coffee-200/50 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300" data-category="hot signature" data-id="1" data-price="5.75" data-name="Vanilla Lavender Latte" data-desc="Double shot espresso combined with organic lavender infusion and our house vanilla syrup." data-image="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=400&auto=format&fit=crop">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=400&auto=format&fit=crop" alt="Vanilla Lavender Latte" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <span class="absolute top-4 right-4 bg-coffee-950 text-coffee-200 text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider">Signature</span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-serif text-xl font-bold text-coffee-950">Vanilla Lavender Latte</h3>
+              <span class="text-coffee-700 font-bold font-serif text-lg">$5.75</span>
+            </div>
+            <p class="text-coffee-600 text-sm leading-relaxed mb-6 line-clamp-2">Double shot espresso combined with organic lavender infusion and our house vanilla syrup.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-coffee-400 font-semibold tracking-wider uppercase">Customizable</span>
+              <button class="customize-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-coffee-100 hover:bg-coffee-200 text-coffee-800 transition-colors">
+                <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Custom & Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Item 2 (Hot) -->
+        <div class="menu-item group bg-white rounded-3xl border border-coffee-200/50 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300" data-category="hot" data-id="2" data-price="4.50" data-name="Cortado" data-desc="Equal parts espresso and warm milk for a velvety, robust coffee balance." data-image="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400&auto=format&fit=crop">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400&auto=format&fit=crop" alt="Cortado" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-serif text-xl font-bold text-coffee-950">Cortado</h3>
+              <span class="text-coffee-700 font-bold font-serif text-lg">$4.50</span>
+            </div>
+            <p class="text-coffee-600 text-sm leading-relaxed mb-6 line-clamp-2">Equal parts espresso and warm milk for a velvety, robust coffee balance.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-coffee-400 font-semibold tracking-wider uppercase">Customizable</span>
+              <button class="customize-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-coffee-100 hover:bg-coffee-200 text-coffee-800 transition-colors">
+                <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Custom & Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Item 3 (Cold/Signature) -->
+        <div class="menu-item group bg-white rounded-3xl border border-coffee-200/50 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300" data-category="cold signature" data-id="3" data-price="6.00" data-name="Espresso Tonic" data-desc="Fever-Tree tonic poured over single origin iced espresso with orange essence." data-image="https://images.unsplash.com/photo-1513530534585-c7b1394c6d51?q=80&w=400&auto=format&fit=crop">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1513530534585-c7b1394c6d51?q=80&w=400&auto=format&fit=crop" alt="Espresso Tonic" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <span class="absolute top-4 right-4 bg-coffee-950 text-coffee-200 text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider">Best Seller</span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-serif text-xl font-bold text-coffee-950">Espresso Tonic</h3>
+              <span class="text-coffee-700 font-bold font-serif text-lg">$6.00</span>
+            </div>
+            <p class="text-coffee-600 text-sm leading-relaxed mb-6 line-clamp-2">Fever-Tree tonic poured over single origin iced espresso with orange essence.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-coffee-400 font-semibold tracking-wider uppercase">Customizable</span>
+              <button class="customize-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-coffee-100 hover:bg-coffee-200 text-coffee-800 transition-colors">
+                <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Custom & Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Item 4 (Cold) -->
+        <div class="menu-item group bg-white rounded-3xl border border-coffee-200/50 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300" data-category="cold" data-id="4" data-price="5.25" data-name="Nitro Cold Brew" data-desc="Our signature blend infused with food-grade nitrogen for a creamy, stout-like finish." data-image="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=400&auto=format&fit=crop">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=400&auto=format&fit=crop" alt="Nitro Cold Brew" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-serif text-xl font-bold text-coffee-950">Nitro Cold Brew</h3>
+              <span class="text-coffee-700 font-bold font-serif text-lg">$5.25</span>
+            </div>
+            <p class="text-coffee-600 text-sm leading-relaxed mb-6 line-clamp-2">Our signature blend infused with food-grade nitrogen for a creamy, stout-like finish.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-coffee-400 font-semibold tracking-wider uppercase">Customizable</span>
+              <button class="customize-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-coffee-100 hover:bg-coffee-200 text-coffee-800 transition-colors">
+                <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Custom & Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Item 5 (Bakery) -->
+        <div class="menu-item group bg-white rounded-3xl border border-coffee-200/50 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300" data-category="bakery" data-id="5" data-price="4.25" data-name="Pistachio Croissant" data-desc="Flaky twice-baked butter pastry loaded and topped with sweet Sicilian pistachio paste." data-image="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&auto=format&fit=crop">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&auto=format&fit=crop" alt="Pistachio Croissant" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-serif text-xl font-bold text-coffee-950">Pistachio Croissant</h3>
+              <span class="text-coffee-700 font-bold font-serif text-lg">$4.25</span>
+            </div>
+            <p class="text-coffee-600 text-sm leading-relaxed mb-6 line-clamp-2">Flaky twice-baked butter pastry loaded and topped with sweet Sicilian pistachio paste.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-coffee-400 font-semibold tracking-wider uppercase">Fresh Daily</span>
+              <button class="customize-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-coffee-100 hover:bg-coffee-200 text-coffee-800 transition-colors">
+                <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Custom & Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Item 6 (Bakery/Signature) -->
+        <div class="menu-item group bg-white rounded-3xl border border-coffee-200/50 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300" data-category="bakery signature" data-id="6" data-price="6.50" data-name="Tiramisu Choux Cup" data-desc="Light crispy choux pastry filled with mascarpone vanilla cream, espresso dip, and fine dark cocoa." data-image="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=400&auto=format&fit=crop">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=400&auto=format&fit=crop" alt="Tiramisu Choux Cup" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            <span class="absolute top-4 right-4 bg-coffee-950 text-coffee-200 text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider">Signature</span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-serif text-xl font-bold text-coffee-950">Tiramisu Choux Cup</h3>
+              <span class="text-coffee-700 font-bold font-serif text-lg">$6.50</span>
+            </div>
+            <p class="text-coffee-600 text-sm leading-relaxed mb-6 line-clamp-2">Light crispy choux pastry filled with mascarpone vanilla cream, espresso dip, and fine dark cocoa.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-coffee-400 font-semibold tracking-wider uppercase">Fresh Daily</span>
+              <button class="customize-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-coffee-100 hover:bg-coffee-200 text-coffee-800 transition-colors">
+                <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Custom & Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRINK CUSTOMIZER MODAL (INTEGRATED AND INTERACTIVE) -->
+  <div id="customizer-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-coffee-950/80 backdrop-blur-sm hidden">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden transform transition-all scale-95 opacity-0 duration-300" id="modal-content">
+      <!-- Top Header / Image -->
+      <div class="relative h-48">
+        <img id="modal-item-img" src="" alt="Drink Preview" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+        <button id="close-modal-btn" class="absolute top-4 right-4 bg-black/40 text-white rounded-full p-1.5 hover:bg-black/60 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div class="absolute bottom-4 left-6 right-6 text-white">
+          <h3 id="modal-item-name" class="font-serif text-2xl font-bold">Drink Name</h3>
+          <p id="modal-item-desc" class="text-xs opacity-90 line-clamp-2 mt-1">Description</p>
+        </div>
+      </div>
+
+      <!-- Option Fields -->
+      <form id="customizer-form" class="p-6 space-y-6">
+        <!-- Hidden reference ID and base price -->
+        <input type="hidden" id="modal-item-id">
+        <input type="hidden" id="modal-item-base-price">
+
+        <!-- Size Customizer -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-coffee-400 mb-3">Select Cup Size</span>
+          <div class="grid grid-cols-3 gap-3">
+            <label class="border border-coffee-200 rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer hover:bg-coffee-50 hover:border-coffee-500 transition">
+              <input type="radio" name="size" value="small" class="sr-only" checked>
+              <span class="text-xs font-semibold text-coffee-800">Small</span>
+              <span class="text-xs text-coffee-500 mt-0.5">12oz (+$0.00)</span>
+            </label>
+            <label class="border border-coffee-200 rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer hover:bg-coffee-50 hover:border-coffee-500 transition">
+              <input type="radio" name="size" value="medium" class="sr-only">
+              <span class="text-xs font-semibold text-coffee-800">Medium</span>
+              <span class="text-xs text-coffee-500 mt-0.5">16oz (+$0.50)</span>
+            </label>
+            <label class="border border-coffee-200 rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer hover:bg-coffee-50 hover:border-coffee-500 transition">
+              <input type="radio" name="size" value="large" class="sr-only">
+              <span class="text-xs font-semibold text-coffee-800">Large</span>
+              <span class="text-xs text-coffee-500 mt-0.5">20oz (+$0.95)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Milk Customizer -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-coffee-400 mb-3">Milk Type</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label class="border border-coffee-200 rounded-xl p-2.5 text-center cursor-pointer hover:bg-coffee-50 hover:border-coffee-500 transition block">
+              <input type="radio" name="milk" value="whole" class="sr-only" checked>
+              <span class="text-xs font-medium text-coffee-800 block">Whole</span>
+            </label>
+            <label class="border border-coffee-200 rounded-xl p-2.5 text-center cursor-pointer hover:bg-coffee-50 hover:border-coffee-500 transition block">
+              <input type="radio" name="milk" value="oat" class="sr-only">
+              <span class="text-xs font-medium text-coffee-800 block">Oat (+$0.65)</span>
+            </label>
+            <label class="border border-coffee-200 rounded-xl p-2.5 text-center cursor-pointer hover:bg-coffee-50 hover:border-coffee-500 transition block">
+              <input type="radio" name="milk" value="almond" class="sr-only">
+              <span class="text-xs font-medium text-coffee-800 block">Almond (+$0.65)</span>
+            </label>
+            <label class="border border-coffee-200 rounded-xl p-2.5 text-center cursor-pointer hover:bg-coffee-50 hover:border-coffee-500 transition block">
+              <input type="radio" name="milk" value="skim" class="sr-only">
+              <span class="text-xs font-medium text-coffee-800 block">Skim</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Sweetness & Toppings Group -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="sweetness" class="block text-xs font-bold uppercase tracking-wider text-coffee-400 mb-2">Sweetness Level</label>
+            <select id="sweetness" class="w-full border border-coffee-200 rounded-xl px-3 py-2 text-sm bg-white text-coffee-800 focus:outline-none focus:border-coffee-500">
+              <option value="normal">Normal Sweet</option>
+              <option value="less">Less Sweet (50%)</option>
+              <option value="none">Unsweetened</option>
+              <option value="extra">Extra Sweet</option>
+            </select>
+          </div>
+          <div>
+            <label for="add-ins" class="block text-xs font-bold uppercase tracking-wider text-coffee-400 mb-2">Add-Ins</label>
+            <select id="add-ins" class="w-full border border-coffee-200 rounded-xl px-3 py-2 text-sm bg-white text-coffee-800 focus:outline-none focus:border-coffee-500">
+              <option value="none">None</option>
+              <option value="espresso-shot">Extra Espresso Shot (+$1.00)</option>
+              <option value="whipped-cream">Whipped Cream (+$0.40)</option>
+              <option value="caramel-drizzle">Caramel Drizzle (+$0.30)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Price Display and Add to Cart -->
+        <div class="pt-4 border-t border-coffee-100 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-coffee-400 font-semibold block uppercase">Estimated Total</span>
+            <span id="modal-price-display" class="text-2xl font-serif font-bold text-coffee-900">$5.75</span>
+          </div>
+          <button type="submit" class="px-6 py-3 bg-coffee-800 hover:bg-coffee-900 active:scale-95 text-white font-semibold rounded-full transition-all flex items-center gap-2 text-sm shadow-md">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add to Cart
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE RESERVATION & CONTACT SECTION -->
+  <section id="contact" class="py-24 bg-coffee-100/40 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        
+        <!-- Left: Quick info & hours -->
+        <div class="lg:col-span-5">
+          <span class="text-coffee-600 font-semibold tracking-widest text-xs uppercase">Get In Touch</span>
+          <h2 class="font-serif text-4xl text-coffee-950 font-bold mt-2 mb-6">Visit Our Sanctuary</h2>
+          <p class="text-coffee-700 font-light mb-8 leading-relaxed">
+            Nestled in the heart of Downtown, Aura is easily accessible and offers comfortable seating, high-speed fiber internet, and warm acoustics.
+          </p>
+
+          <!-- Details Grid -->
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <span class="p-3 bg-white rounded-2xl shadow-sm text-coffee-700">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h4 class="font-bold text-coffee-950 text-sm uppercase tracking-wide">Location</h4>
+                <p class="text-coffee-700 text-sm mt-0.5">452 Espresso Way, Suite B, Downtown Metro</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="p-3 bg-white rounded-2xl shadow-sm text-coffee-700">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h4 class="font-bold text-coffee-950 text-sm uppercase tracking-wide">Hours of Operation</h4>
+                <p class="text-coffee-700 text-sm mt-0.5">Monday - Friday: 6:00 AM - 7:00 PM</p>
+                <p class="text-coffee-700 text-sm">Saturday - Sunday: 7:00 AM - 8:00 PM</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="p-3 bg-white rounded-2xl shadow-sm text-coffee-700">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h4 class="font-bold text-coffee-950 text-sm uppercase tracking-wide">Contact Info</h4>
+                <p class="text-coffee-700 text-sm mt-0.5">hello@auracafeshop.com</p>
+                <p class="text-coffee-700 text-sm">(555) 382-7730</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Mock Map Placeholder -->
+          <div class="mt-8 rounded-3xl overflow-hidden border border-coffee-200 shadow-sm relative group h-48">
+            <div class="absolute inset-0 bg-coffee-300/10 z-10 pointer-events-none group-hover:bg-transparent transition-colors duration-300"></div>
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.6175402125345!2d-73.98685368459392!3d40.74844047932824!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1683412351231!5m2!1sen!2sus"
+              class="w-full h-full border-0 filter grayscale contrast-125"
+              allowfullscreen=""
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Right: Table reservation / Contact form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-xl p-8 border border-coffee-200/50">
+          <h3 class="font-serif text-2xl font-bold text-coffee-950 mb-1">Reserve a Co-working Table</h3>
+          <p class="text-coffee-600 text-xs tracking-wider uppercase mb-6">Or simply drop us a quick query below</p>
+
+          <form id="reservation-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-coffee-700 uppercase tracking-wider mb-2" for="name">Full Name</label>
+                <input type="text" id="name" required class="w-full border border-coffee-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 transition-colors bg-coffee-50/30" placeholder="e.g. Avery Smith">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-coffee-700 uppercase tracking-wider mb-2" for="email">Email Address</label>
+                <input type="email" id="email" required class="w-full border border-coffee-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 transition-colors bg-coffee-50/30" placeholder="e.g. avery@gmail.com">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-coffee-700 uppercase tracking-wider mb-2" for="date">Preferred Date</label>
+                <input type="date" id="date" required class="w-full border border-coffee-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 transition-colors bg-coffee-50/30">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-coffee-700 uppercase tracking-wider mb-2" for="guests">Number of Guests</label>
+                <select id="guests" class="w-full border border-coffee-200 rounded-2xl px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 transition-colors bg-coffee-50/30">
+                  <option value="1">1 Person (Solo Workstation)</option>
+                  <option value="2">2 People</option>
+                  <option value="4">4 People (Meeting Pod)</option>
+                  <option value="6">6+ People (Conference Table)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-coffee-700 uppercase tracking-wider mb-2" for="notes">Special Requests / Notes</label>
+              <textarea id="notes" rows="4" class="w-full border border-coffee-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 transition-colors bg-coffee-50/30" placeholder="e.g. High speed charger port, dietary requirements, quiet space..."></textarea>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-4 border border-transparent text-sm font-semibold rounded-2xl text-white bg-coffee-800 hover:bg-coffee-950 transition-all duration-200 shadow-md">
+              <i data-lucide="calendar-check" class="mr-2 w-4 h-4"></i> Secure Table Booking
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS / REVIEWS SECTION -->
+  <section id="reviews" class="py-24 bg-coffee-950 text-white relative overflow-hidden">
+    <!-- Coffee bean watermark background vector -->
+    <div class="absolute inset-0 opacity-5 pointer-events-none flex justify-center items-center">
+      <i data-lucide="bean" class="w-96 h-96"></i>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-coffee-300 font-semibold tracking-widest text-xs uppercase">Reviews</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4">Loved by the Community</h2>
+        <p class="text-coffee-200 font-light">Don't take our word for it. Here is what our awesome patrons have to say.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Review 1 -->
+        <div class="bg-coffee-900/40 border border-coffee-800 rounded-3xl p-8 backdrop-blur-sm">
+          <div class="flex items-center space-x-1 text-coffee-300 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-coffee-100 text-sm leading-relaxed mb-6 font-light italic">
+            "The Nitro Cold Brew is spectacular—smooth, chocolaty, and absolutely zero bitterness. Pair it with their Pistachio Croissant and you are in heaven. Highly recommended!"
+          </p>
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden bg-coffee-800">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Emma Watson" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-bold text-sm text-white">Emma Watson</p>
+              <p class="text-xs text-coffee-400">Daily Visitor</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-coffee-900/40 border border-coffee-800 rounded-3xl p-8 backdrop-blur-sm">
+          <div class="flex items-center space-x-1 text-coffee-300 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-coffee-100 text-sm leading-relaxed mb-6 font-light italic">
+            "Aura is the perfect spot for working remotely. Fast internet, plenty of outlets, and the lavender vanilla latte keeps me energized. A certified neighborhood gem."
+          </p>
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden bg-coffee-800">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="Daniel K." class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-bold text-sm text-white">Daniel K.</p>
+              <p class="text-xs text-coffee-400">Freelance Designer</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-coffee-900/40 border border-coffee-800 rounded-3xl p-8 backdrop-blur-sm">
+          <div class="flex items-center space-x-1 text-coffee-300 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-coffee-100 text-sm leading-relaxed mb-6 font-light italic">
+            "Aura's commitment to single origin source tracking is what keeps me coming back. You can truly taste the terroir of the Colombian farm in their drip brew."
+          </p>
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden bg-coffee-800">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" alt="Sarah Jenkins" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-bold text-sm text-white">Sarah Jenkins</p>
+              <p class="text-xs text-coffee-400">Coffee Enthusiast</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER / FOOTER -->
+  <footer class="bg-coffee-950 text-white pt-20 pb-8 border-t border-coffee-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top row: branding, links, newsletter -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-coffee-900/60">
+        
+        <!-- Logo & Brand statement -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#" class="flex items-center space-x-2 text-white group">
+            <span class="p-2 bg-coffee-800 rounded-lg group-hover:bg-coffee-600 transition-colors">
+              <i data-lucide="coffee" class="w-6 h-6 text-coffee-200"></i>
+            </span>
+            <span class="font-serif text-2xl font-semibold tracking-wide text-coffee-100">AURA COFFEE</span>
+          </a>
+          <p class="text-sm text-coffee-300 font-light leading-relaxed max-w-sm">
+            Empowering artisanal farmers and crafting beautiful sensory rituals since 2018. Your sanctuary for organic micro-roasted single-origin beans.
+          </p>
+          <!-- Social Links -->
+          <div class="flex items-center space-x-3 pt-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-coffee-900 hover:bg-coffee-700 transition flex items-center justify-center text-coffee-300 hover:text-white">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-coffee-900 hover:bg-coffee-700 transition flex items-center justify-center text-coffee-300 hover:text-white">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-coffee-900 hover:bg-coffee-700 transition flex items-center justify-center text-coffee-300 hover:text-white">
+              <i data-lucide="twitter" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links Grid -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-8">
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-wider text-coffee-400 mb-4">Explore</h5>
+            <ul class="space-y-2 text-sm text-coffee-300 font-light">
+              <li><a href="#home" class="hover:text-white transition">Home</a></li>
+              <li><a href="#about" class="hover:text-white transition">Our Story</a></li>
+              <li><a href="#menu" class="hover:text-white transition">Coffee Menu</a></li>
+              <li><a href="#contact" class="hover:text-white transition">Reservations</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-wider text-coffee-400 mb-4">Information</h5>
+            <ul class="space-y-2 text-sm text-coffee-300 font-light">
+              <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+              <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+              <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+              <li><a href="#" class="hover:text-white transition">Careers</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div class="lg:col-span-4 space-y-4">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-coffee-400">Join the Tasting Club</h5>
+          <p class="text-sm text-coffee-300 font-light">
+            Get weekly recipes, exclusive micro-lot release updates, and a complimentary free espresso drink coupon.
+          </p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2 pt-2">
+            <input type="email" required class="w-full px-4 py-3 bg-coffee-900 border border-coffee-800 text-white rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-coffee-500" placeholder="Your email address...">
+            <button type="submit" class="w-full sm:w-auto px-5 py-3 bg-coffee-300 hover:bg-coffee-200 text-coffee-950 font-bold rounded-xl text-sm transition-all whitespace-nowrap">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Copyright -->
+      <div class="flex flex-col md:flex-row items-center justify-between pt-8 text-xs text-coffee-500 font-light">
+        <p>© 2026 Aura Cafe Inc. All Rights Reserved. Crafted with passion.</p>
+        <p class="mt-2 md:mt-0">Designed and built for coffee-lovers globally.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Interactive Logic Script -->
+  <script src="script.js"></script>
+  <script>
+    // Initialize Lucide icons on page load
+    document.addEventListener("DOMContentLoaded", function() {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
